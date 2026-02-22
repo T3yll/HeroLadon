@@ -1,0 +1,229 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ladon: #2dd4a8;
+  --color-ladon-dark: #1a9e7a;
+  --font-sans: "Stack Sans Text", ui-sans-serif, system-ui, sans-serif;
+}
+
+
+/* ===== Reset ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-weight: 200;
+  background-color: #000;
+  color: #fff;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ================================================
+   HERO SECTION
+   ================================================ */
+
+.hero {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background-color: #000;
+}
+
+/* Wrapper ShineBorder (bordure néon animée) */
+.hero__shine-wrapper {
+  position: absolute;
+  inset: 0;
+  min-height: 100%;
+  width: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* --- Navigation --- */
+.hero__nav {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+}
+
+.hero__brand {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  color: #fff;
+}
+.hero__brand-main {
+  font-size: 1.5rem;
+  font-weight: 200;
+}
+.hero__brand-sub {
+  font-size: 1.05rem;
+  font-weight: 200;
+  opacity: 0.9;
+}
+
+.hero__socials {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.hero__social-link {
+  color: #fff;
+  transition: color 0.2s ease;
+  display: flex;
+  align-items: center;
+}
+
+.hero__social-link:hover {
+  color: var(--color-ladon);
+}
+
+/* --- Hero content --- (mobile-first, reste compact sur tous les écrans) */
+.hero__content {
+  position: relative;
+  z-index: 10;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 24px 64px;
+  gap: 32px;
+}
+
+.hero-logo {
+  width: 84px;
+  height: 84px;
+}
+
+.hero__title {
+  font-size: clamp(1.75rem, 6vw, 2.85rem);
+  font-weight: 200;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  color: #fff;
+}
+
+/* --- CTA Button --- */
+.hero__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 20px;
+  font-size: 15px;
+  font-weight: 500;
+  color: #000;
+  background-color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 999px;
+  text-decoration: none;
+  transition: all 0.25s ease;
+  box-shadow:
+    0 0 20px 4px rgba(45, 212, 168, 0.2),
+    0 0 40px 8px rgba(45, 212, 168, 0.1);
+}
+
+.hero__cta:hover {
+  background-color: var(--color-ladon);
+  color: #000;
+  border-color: var(--color-ladon);
+  box-shadow:
+    0 0 24px 6px rgba(45, 212, 168, 0.35),
+    0 0 48px 12px rgba(45, 212, 168, 0.15);
+}
+
+/* ===== RESPONSIVE ===== (reste proche du mobile sur tous les écrans) */
+
+@media (min-width: 640px) {
+  .hero__nav {
+    padding: 20px 28px;
+  }
+
+  .hero__brand-main {
+    font-size: 1.55rem;
+  }
+
+  .hero__content {
+    gap: 36px;
+    padding-bottom: 72px;
+    max-width: 460px;
+    margin: 0 auto;
+  }
+
+  .hero-logo {
+    width: 92px;
+    height: 92px;
+  }
+
+  .hero__cta {
+    padding: 10px 22px;
+    font-size: 16px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero__nav {
+    padding: 24px 32px;
+  }
+
+  .hero__brand {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 0.35em;
+  }
+  .hero__brand-main,
+  .hero__brand-sub {
+    font-weight: 400;
+  }
+
+  .hero__content {
+    max-width: 480px;
+    gap: 38px;
+  }
+
+  .hero-logo {
+    width: 100px;
+    height: 100px;
+  }
+
+  .hero__cta {
+    padding: 4px 24px;
+    font-size: 19px;
+  }
+}
+
+@theme inline {
+  --animate-shine: shine var(--duration) infinite linear;
+  @keyframes shine {
+  0% {
+    background-position: 0% 0%;
+    }
+  50% {
+    background-position: 100% 100%;
+    }
+  to {
+    background-position: 0% 0%;
+    }
+  }
+}
+
